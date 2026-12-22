@@ -3,7 +3,8 @@ from rest_framework.decorators import api_view
 from . models import Category, Food
 from rest_framework.response import Response
 from .serializers import CategorySerializer, FoodSerializer
-# Create your views here.
+
+# category CRUD
 @api_view(['GET'])
 def categories(request):
     categories = Category.objects.all()
@@ -50,7 +51,7 @@ def delete_categories(request,id):
     except:
         return Response("No Item Found")
 
-
+# food CRUD
 @api_view(['GET'])
 def food(request):
     food = Food.objects.all()
@@ -85,5 +86,14 @@ def update_food(request,id):
             return Response(serializer.data)
         return Response(serializer.errors)
         
+    except:
+        return Response("No Item Found")
+
+@api_view(['DELETE'])
+def delete_food(request,id):
+    try:
+        food = Food.objects.get(id=id)
+        food.delete()
+        return Response("Item Deleted")
     except:
         return Response("No Item Found")
