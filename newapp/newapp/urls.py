@@ -31,5 +31,7 @@ urlpatterns = [
     path('add-food/', views.add_food),
     path('view-food/<int:id>/', views.view_food),
     path('update-food/<int:id>/', views.update_food),
+    path('delete-food/<int:id>/', views.delete_food),
+
 
 ]
