@@ -1,8 +1,8 @@
 from django.shortcuts import render
 from rest_framework.decorators import api_view
-from . models import Category
+from . models import Category, Food
 from rest_framework.response import Response
-from .serializers import CategorySerializer
+from .serializers import CategorySerializer, FoodSerializer
 # Create your views here.
 @api_view(['GET'])
 def categories(request):
@@ -49,3 +49,10 @@ def delete_categories(request,id):
         return Response("Item Deleted")
     except:
         return Response("No Item Found")
+
+
+@api_view(['GET'])
+def food(request):
+    food = Food.objects.all()
+    serializer = FoodSerializer(food, many=True)
+    return Response(serializer.data)
