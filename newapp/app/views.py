@@ -74,3 +74,16 @@ def view_food(request,id):
         return Response(serializer.data)
     except:
         return Response("No Item Found")
+
+@api_view(['PUT'])
+def update_food(request,id):
+    try:
+        food = Food.objects.get(id=id)
+        serializer = FoodSerializer(data=request.data, instance=food, partial=True)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors)
+        
+    except:
+        return Response("No Item Found")
