@@ -8,6 +8,7 @@ class CategorySerializer(serializers.ModelSerializer):
 
 
 class FoodSerializer(serializers.ModelSerializer):
+    category = serializers.CharField()
     class Meta:
         model = Food
         fields = ['id', 'name', 'price', 'image', 'category']
