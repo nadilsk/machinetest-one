@@ -55,7 +55,7 @@ def delete_categories(request,id):
 @api_view(['GET'])
 def food(request):
     food = Food.objects.all()
-    serializer = FoodSerializer(food, many=True)
+    serializer = FoodSerializer(food, many=True, context={'request': request})
     return Response(serializer.data)
 
 @api_view(['POST'])
