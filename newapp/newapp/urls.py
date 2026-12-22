@@ -22,6 +22,8 @@ urlpatterns = [
     path('admin/', admin.site.urls),
 
     path('categories/', views.categories),
-    path('add-categories/', views.add_categories)
+    path('add-categories/', views.add_categories),
+    path('view-categories/', views.view_categories)
+
 
 ]
