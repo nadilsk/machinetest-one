@@ -12,7 +12,7 @@ def categories(request):
 
 @api_view(['POST'])
 def add_categories(request):
-    serializer = CategorySerializer(data=request.data, many=True)
+    serializer = CategorySerializer(data=request.data)
     if serializer.is_valid():
         serializer.save()
         return Response(serializer.data)
