@@ -29,6 +29,8 @@ urlpatterns = [
 
     path('food/', views.food),
     path('add-food/', views.add_food),
+    path('view-food/<int:id>/', views.view_food),
+
 
 
 ]
