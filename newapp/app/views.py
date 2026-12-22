@@ -17,3 +17,12 @@ def add_categories(request):
         serializer.save()
         return Response(serializer.data)
     return Response(serializer.errors)
+
+@api_view(['GET'])
+def view_categories(request,id):
+    try:
+        category = Category.objects.get(id=id)
+        serializer = CategorySerializer(category)
+        return Response(serializer.data)
+    except:
+        return Response("No Iem Found")
