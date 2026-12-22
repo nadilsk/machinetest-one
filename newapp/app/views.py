@@ -64,3 +64,13 @@ def add_food(request):
         serializer.save()
         return Response(serializer.data)
     return Response(serializer.errors)
+
+
+@api_view(['GET'])
+def view_food(request,id):
+    try:
+        food = Food.objects.get(id=id)
+        serializer = FoodSerializer(food)
+        return Response(serializer.data)
+    except:
+        return Response("No Item Found")
