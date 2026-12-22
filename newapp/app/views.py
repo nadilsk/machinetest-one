@@ -26,3 +26,16 @@ def view_categories(request,id):
         return Response(serializer.data)
     except:
         return Response("No Iem Found")
+
+@api_view(['PUT'])
+def update_categories(request,id):
+    try:
+        category = Category.objects.get(id=id)
+        serializer = CategorySerializer(data=request.data, instance=category, partial=True)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors)
+        
+    except:
+        return Response("No Iem Found")
