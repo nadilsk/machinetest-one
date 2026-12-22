@@ -56,3 +56,11 @@ def food(request):
     food = Food.objects.all()
     serializer = FoodSerializer(food, many=True)
     return Response(serializer.data)
+
+@api_view(['POST'])
+def add_food(request):
+    serializer = FoodSerializer(data=request.data)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data)
+    return Response(serializer.errors)
