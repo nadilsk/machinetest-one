@@ -25,7 +25,7 @@ def view_categories(request,id):
         serializer = CategorySerializer(category)
         return Response(serializer.data)
     except:
-        return Response("No Iem Found")
+        return Response("No Item Found")
 
 @api_view(['PUT'])
 def update_categories(request,id):
@@ -38,4 +38,14 @@ def update_categories(request,id):
         return Response(serializer.errors)
         
     except:
-        return Response("No Iem Found")
+        return Response("No Item Found")
+
+
+@api_view(['DELETE'])
+def delete_categories(request,id):
+    try:
+        category = Category.objects.get(id=id)
+        category.delete()
+        return Response("Item Deleted")
+    except:
+        return Response("No Item Found")
