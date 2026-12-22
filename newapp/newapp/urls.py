@@ -24,5 +24,7 @@ urlpatterns = [
     path('categories/', views.categories),
     path('add-categories/', views.add_categories),
     path('view-categories/<int:id>/', views.view_categories),
-    path('update-categories/<int:id>/', views.update_categories)
+    path('update-categories/<int:id>/', views.update_categories),
+    path('delete-categories/<int:id>/', views.delete_categories),
+
 ]
